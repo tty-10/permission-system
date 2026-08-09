@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+.env
+venv/
+.venv/
+权限系统源代码.txt

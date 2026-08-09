@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>权限管理系统 · RBAC 权限控制平台</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-2: #1e293b;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #34d399;
+    --yellow: #fbbf24;
+    --red: #f87171;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---- Hero ---- */
+  .hero {
+    text-align: center;
+    padding: 90px 24px 70px;
+    background:
+      radial-gradient(1000px 400px at 50% -10%, rgba(56,189,248,.15), transparent 60%),
+      radial-gradient(800px 400px at 80% 0%, rgba(129,140,248,.12), transparent 55%);
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+  .hero p.sub { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 26px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 34px; }
+  .badge {
+    background: var(--bg-2); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px; font-size: .85rem; color: var(--text);
+  }
+  .badge b { color: var(--accent); }
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 10px;
+    font-size: 1rem; text-decoration: none; font-weight: 600; margin: 0 6px;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #0b1220; }
+  .btn-ghost { background: var(--bg-2); color: var(--text); border: 1px solid var(--border); }
+
+  /* ---- Sections ---- */
+  section { padding: 56px 0; }
+  section h2 {
+    font-size: 1.6rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+  }
+  section h2 .dot { color: var(--accent); }
+  section .desc { color: var(--muted); margin-bottom: 28px; }
+
+  /* ---- Feature grid ---- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card .icon { font-size: 1.7rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+  .card p { color: var(--muted); font-size: .9rem; }
+
+  /* ---- API table ---- */
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  th { color: var(--accent); font-weight: 600; background: var(--bg-2); }
+  code {
+    background: #0b1220; padding: 2px 8px; border-radius: 6px;
+    font-family: "Consolas", monospace; font-size: .86rem; color: var(--green);
+  }
+  .muted { color: var(--muted); }
+
+  /* ---- Footer ---- */
+  footer {
+    border-top: 1px solid var(--border); padding: 34px 0 40px;
+    text-align: center; color: var(--muted); font-size: .9rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ Hero ============ -->
+<header class="hero">
+  <div class="container">
+    <h1>权限管理系统</h1>
+    <p class="sub">基于 FastAPI + SQLite 的 RBAC 权限控制平台 —— 用户 · 角色 · 权限 · 菜单 · 组织 · 审计 · 审批工作流 一体化管理</p>
+    <div class="badges">
+      <span class="badge"><b>FastAPI</b></span>
+      <span class="badge"><b>Python</b></span>
+      <span class="badge"><b>SQLite</b></span>
+      <span class="badge">JWT 认证</span>
+      <span class="badge">RBAC</span>
+      <span class="badge">SQLAlchemy</span>
+      <span class="badge">Pydantic</span>
+    </div>
+    <a class="btn btn-primary" href="https://github.com/tty-10/permission-system">查看源码</a>
+    <a class="btn btn-ghost" href="#api">浏览功能</a>
+  </div>
+</header>
+
+<!-- ============ Features ============ -->
+<section id="features">
+  <div class="container">
+    <h2><span class="dot">◆</span> 核心功能</h2>
+    <p class="desc">覆盖权限系统的全部核心模块，开箱即用。</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🔐</div><h3>认证授权</h3><p>JWT 双 Token（Access + Refresh）、PBKDF2-SHA256 密码哈希、OAuth2 标准</p></div>
+      <div class="card"><div class="icon">👥</div><h3>用户管理</h3><p>用户 CRUD、角色分配、启停用、修改密码、个人信息</p></div>
+      <div class="card"><div class="icon">🎭</div><h3>角色管理</h3><p>角色 CRUD、权限分配、菜单可见性分配、角色用户统计</p></div>
+      <div class="card"><div class="icon">🔑</div><h3>细粒度权限</h3><p>权限码如 user:create、按分组管理、在线权限校验</p></div>
+      <div class="card"><div class="icon">📂</div><h3>动态菜单</h3><p>树形菜单、按角色过滤可见菜单、按钮级权限控制</p></div>
+      <div class="card"><div class="icon">🏢</div><h3>组织架构</h3><p>多层级组织树：集团 / 公司 / 部门 / 岗位</p></div>
+      <div class="card"><div class="icon">📖</div><h3>数据字典</h3><p>字典类型与数据管理，统一业务枚举</p></div>
+      <div class="card"><div class="icon">📊</div><h3>仪表盘</h3><p>数据统计、角色分布、最近操作日志</p></div>
+      <div class="card"><div class="icon">✅</div><h3>审批工作流</h3><p>部门变更申请、审批 / 驳回、状态跟踪</p></div>
+      <div class="card"><div class="icon">🧾</div><h3>审计日志</h3><p>登录 / 登出 / 操作全程留痕、IP 记录</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ API ============ -->
+<section id="api" style="background: var(--bg-2);">
+  <div class="container">
+    <h2><span class="dot">◆</span> API 模块总览</h2>
+    <p class="desc">统一前缀 <code>/api/v1</code>，Swagger 在线文档 <code>/docs</code>。</p>
+    <table>
+      <tr><th>模块</th><th>路径</th><th>说明</th></tr>
+      <tr><td>认证</td><td><code>/auth/*</code></td><td>登录、注册、刷新、登出、个人信息</td></tr>
+      <tr><td>用户</td><td><code>/users/*</code></td><td>用户 CRUD 与角色分配</td></tr>
+      <tr><td>角色</td><td><code>/roles/*</code></td><td>角色 CRUD 与权限分配</td></tr>
+      <tr><td>权限</td><td><code>/permissions/*</code></td><td>权限清单、分组、校验</td></tr>
+      <tr><td>菜单</td><td><code>/menus/*</code></td><td>菜单树、CRUD、角色分配</td></tr>
+      <tr><td>组织</td><td><code>/organizations/*</code></td><td>组织树、CRUD、成员查询</td></tr>
+      <tr><td>字典</td><td><code>/dictionaries/*</code></td><td>字典类型与字典数据</td></tr>
+      <tr><td>仪表盘</td><td><code>/dashboard/*</code></td><td>统计、角色分布、最近日志</td></tr>
+      <tr><td>工作流</td><td><code>/workflow/*</code></td><td>部门变更申请与审批</td></tr>
+      <tr><td>日志</td><td><code>/logs</code></td><td>审计日志查询</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ Architecture ============ -->
+<section id="arch">
+  <div class="container">
+    <h2><span class="dot">◆</span> 架构设计</h2>
+    <p class="desc">经典分层架构：API 路由层 → CRUD 数据访问层 → ORM 模型层。</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🚀</div><h3>FastAPI 应用</h3><p>统一响应格式、CORS、全局异常处理、Swagger 中文文档</p></div>
+      <div class="card"><div class="icon">🔗</div><h3>Routers 路由层</h3><p>10 个功能模块，依赖注入进行认证与权限校验</p></div>
+      <div class="card"><div class="icon">🗄️</div><h3>SQLAlchemy + SQLite</h3><p>9 张业务表 + 4 张关联表，RBAC 多对多关系</p></div>
+      <div class="card"><div class="icon">🛡️</div><h3>安全设计</h3><p>PBKDF2 60 万次迭代哈希、JWT 双 Token、越权拦截</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Run ============ -->
+<section id="run" style="background: var(--bg-2);">
+  <div class="container">
+    <h2><span class="dot">◆</span> 本地运行</h2>
+    <p class="desc">三步启动，默认账号 <code>admin / admin123</code>（超级管理员）。</p>
+    <table>
+      <tr><th>#</th><th>命令</th><th>说明</th></tr>
+      <tr><td>1</td><td><code>pip install -r requirements.txt</code></td><td>安装依赖</td></tr>
+      <tr><td>2</td><td><code>python seed.py</code></td><td>初始化种子数据</td></tr>
+      <tr><td>3</td><td><code>uvicorn main:app --reload --port 8000</code></td><td>启动服务</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><b>权限管理系统</b> · RBAC Permission System · FastAPI + SQLite</p>
+    <p style="margin-top:6px">
+      <a href="https://github.com/tty-10/permission-system">GitHub 源码</a>
+      · <a href="#features">功能</a>
+      · <a href="#api">API</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
